@@ -20,7 +20,7 @@ export const Footer: React.FC = () => {
             <span className="brand-subtitle">PREMIUM DRY FRUITS MIX</span>
           </div>
           <p className="footer-tagline">
-            "A timeless merchant. Bringing home the finest dry fruits from distant lands."
+            "Every pouch is a carefully chosen treasure. Every journey has a story."
           </p>
         </div>
 
@@ -31,7 +31,7 @@ export const Footer: React.FC = () => {
           <div className="footer-social-column">
             <h4>Follow Our Journey</h4>
             <div className="social-links-grid">
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Instagram">
+              <a href="https://www.instagram.com/kabuliwala46?igsh=cnNxZGN4dW5yeGI4" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Instagram">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -62,17 +62,23 @@ export const Footer: React.FC = () => {
             <h4>Quick Links</h4>
             <div className="footer-nav">
               <a href="#hero" className="footer-nav-link">Home</a>
-              <a href="#shop" className="footer-nav-link">Shop Catalog</a>
+              <a href="#shop" className="footer-nav-link">Our Treasures</a>
               <a href="#story" className="footer-nav-link">Our Story</a>
               <a href="#promise" className="footer-nav-link">Our Promise</a>
-              <a href="#faq-contact" className="footer-nav-link">Contact & Help</a>
+              <a href="#faq-contact" className="footer-nav-link">Contact</a>
             </div>
           </div>
 
           <div className="footer-contact-column">
             <h4>Merchant Office</h4>
-            <p>Kabuliwala&Co. Private Limited<br />101, Heritage Tower, MG Road, Mumbai, India</p>
-            <span className="footer-domain-tag">www.kabuliwala.co</span>
+            <p>
+              Kabuliwala&Co.<br />
+              161 Mahatma Gandhi Road<br />
+              Kolkata 700007
+            </p>
+            <p className="footer-phone">
+              <a href="tel:7409807553">+91 74098 07553</a>
+            </p>
           </div>
         </div>
 

@@ -1,14 +1,13 @@
 import { useState } from 'react';
-import { CartProvider } from './context/CartContext';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { FeaturesBar } from './components/FeaturesBar';
 import { Promise as BrandPromise } from './components/Promise';
 import { Shop } from './components/Shop';
 import type { Product } from './components/Shop';
 import { OurStory } from './components/OurStory';
 import { FAQContact } from './components/FAQContact';
 import { Footer } from './components/Footer';
-import { CartDrawer } from './components/CartDrawer';
 import { ProductDetailModal } from './components/ProductDetailModal';
 
 function App() {
@@ -17,48 +16,41 @@ function App() {
 
   const handleNavClick = (id: string) => {
     setActiveSection(id);
+    if (id === 'hero') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     const element = document.getElementById(id);
     if (element) {
-      const offset = 80;
+      const offset = 90;
       const bodyRect = document.body.getBoundingClientRect().top;
       const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
+      const offsetPosition = elementRect - bodyRect - offset;
+      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
     }
   };
 
   return (
-    <div className="app-layout" style={{ paddingTop: '80px' }}>
-      <Navbar activeSection={activeSection} setActiveSection={setActiveSection} />
-      <Hero 
-        onShopClick={() => handleNavClick('shop')} 
-        onStoryClick={() => handleNavClick('story')} 
+    <div className="app-layout">
+      <Navbar
+        activeSection={activeSection}
+        setActiveSection={setActiveSection}
+        onNavigate={handleNavClick}
       />
-      <BrandPromise />
+      <Hero onNavigate={handleNavClick} />
+      <FeaturesBar />
       <Shop onProductClick={(product) => setSelectedProduct(product)} />
       <OurStory />
+      <BrandPromise />
       <FAQContact />
       <Footer />
 
-      {/* Overlays / Drawers / Modals */}
-      <CartDrawer />
-      <ProductDetailModal 
-        product={selectedProduct} 
-        onClose={() => setSelectedProduct(null)} 
+      <ProductDetailModal
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
       />
     </div>
   );
 }
 
-export default function AppWrapper() {
-  return (
-    <CartProvider>
-      <App />
-    </CartProvider>
-  );
-}
+export default App;

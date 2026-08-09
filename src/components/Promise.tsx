@@ -1,65 +1,154 @@
 import React from 'react';
-import { Crown, ShieldCheck, Leaf, Heart, Globe } from 'lucide-react';
+import { Mountain, PawPrint, Flower2 } from 'lucide-react';
+
+const PeakIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+    <path d="M3 20L9 8l3 5 4-7 5 14H3z" />
+    <path d="M12 13l2 7" />
+  </svg>
+);
 
 export const Promise: React.FC = () => {
-  const promises = [
-    {
-      icon: <Crown className="promise-icon" size={32} />,
-      title: 'Premium Quality',
-      description: 'Hand-selected jumbo-sized grade-A nuts, ensuring uniform shape, crisp crunch, and rich buttery taste.'
-    },
-    {
-      icon: <span className="promise-n2-badge">N₂</span>,
-      title: 'Nitrogen Sealed',
-      description: 'Flush-packed with clean nitrogen gas to eliminate oxidation, locking in peak crispness and freshness.'
-    },
-    {
-      icon: <Leaf className="promise-icon" size={32} />,
-      title: 'Freshly Packed',
-      description: 'Processed and packed in small, controlled batches to maintain strict quality and prevent staleness.'
-    },
-    {
-      icon: <ShieldCheck className="promise-icon" size={32} />,
-      title: 'No Added Preservatives',
-      description: '100% natural, direct-from-orchard goodness with zero chemicals, synthetic dyes, or artificial flavors.'
-    },
-    {
-      icon: <Heart className="promise-icon" size={32} />,
-      title: 'Rich In Nutrients',
-      description: 'Powerhouses of essential minerals, dietary fibers, proteins, and heart-healthy unsaturated fats.'
-    },
-    {
-      icon: <Globe className="promise-icon" size={32} />,
-      title: 'Ethically Sourced',
-      description: 'Sourced directly from local farmers and fair-trade orchards, supporting global agrarian communities.'
-    }
+  const traits = [
+    { icon: <Mountain size={20} strokeWidth={1.5} />, label: 'Lives in Central Asia' },
+    { icon: <PawPrint size={20} strokeWidth={1.5} />, label: 'Solitary by nature' },
+    { icon: <PeakIcon />, label: 'Mountain hunter' },
+    { icon: <Flower2 size={20} strokeWidth={1.5} />, label: 'Faces habitat challenges' },
+  ];
+
+  const journey = [
+    { title: 'YOU', desc: 'Choose with care.', img: '/assets/promise_polaroid.png' },
+    { title: 'KABULIWALA', desc: 'Prepares with quality & honesty.', img: '/assets/promise_window_cat.png' },
+    { title: 'OUR PARTNERS', desc: 'Help us bring these treasures to you.' },
+    { title: 'CONSERVATION', desc: 'We give back to protect what matters.' },
+    { title: 'WILD PALLAS CAT', desc: 'A future worth protecting.', img: '/assets/promise_closing_banner.png' },
   ];
 
   return (
-    <>
-      <section id="promise" className="promise-section">
-      <div className="container">
-        <div className="section-header text-center">
-          <h2 className="section-title">Our Promise</h2>
-          <div className="section-underline"></div>
-          <p className="section-subtitle">
-            Crafted for discerning palates. We stand behind the absolute purity, freshness, and heritage of our harvest.
-          </p>
+    <section id="promise" className="promise-page">
+      <div className="promise-exact-wrap">
+        <img
+          src="/assets/promise_page_full.png"
+          alt="Our Promise to the Pallas Cat — Kabuliwala&Co. conservation commitment"
+          className="promise-exact-img"
+        />
+      </div>
+
+      <div className="promise-mobile">
+        <header className="promise-mobile-hero">
+          <img
+            src="/assets/promise_window_cat.png"
+            alt="Pallas Cat guardian"
+            className="promise-mobile-hero-img"
+          />
+          <div className="promise-mobile-hero-overlay">
+            <p className="promise-eyebrow">OUR PROMISE TO THE</p>
+            <h2 className="promise-main-title">PALLAS CAT</h2>
+            <div className="promise-title-rule" aria-hidden="true">
+              <span></span>
+              <PawPrint size={14} />
+              <span></span>
+            </div>
+            <p className="promise-hero-quote">
+              Every great journey should leave the world better than it found it.
+            </p>
+          </div>
+        </header>
+
+        <div className="promise-mobile-sack">
+          <img
+            src="/assets/promise_hero.png"
+            alt="Kabuliwala dry fruits still life"
+            className="promise-mobile-sack-img"
+          />
         </div>
 
-        <div className="grid-3 promise-grid">
-          {promises.map((promise, index) => (
-            <div className="promise-card" key={index}>
-              <div className="promise-icon-wrapper">
-                {promise.icon}
-              </div>
-              <h3 className="promise-card-title">{promise.title}</h3>
-              <p className="promise-card-desc">{promise.description}</p>
+        <div className="promise-why-block">
+          <div className="promise-why-copy">
+            <h3 className="promise-section-heading">WHY THE PALLAS CAT?</h3>
+            <div className="promise-red-rule" aria-hidden="true"></div>
+            <p className="promise-why-lead">Before Kabuliwala became a brand, it had a guardian.</p>
+            <p className="promise-why-body">
+              The Pallas Cat is one of the world&apos;s most extraordinary wild cats—quiet, independent,
+              and perfectly suited to the high mountains of Central Asia.
+            </p>
+            <p className="promise-why-highlight">
+              It reminds us that true treasures deserve protection.
+            </p>
+          </div>
+
+          <div className="promise-polaroid-wrap">
+            <div className="promise-tape" aria-hidden="true"></div>
+            <img
+              src="/assets/promise_polaroid.png"
+              alt="Wild Pallas Cat in its natural rocky habitat"
+              className="promise-polaroid-img"
+            />
+          </div>
+
+          <ul className="promise-traits">
+            {traits.map((t) => (
+              <li key={t.label} className="promise-trait">
+                <span className="promise-trait-icon">{t.icon}</span>
+                <span>{t.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="promise-callout">
+          <div className="promise-callout-inner">
+            <PawPrint size={48} strokeWidth={1} className="promise-callout-paw" />
+            <div className="promise-callout-copy">
+              <h3>OUR PROMISE</h3>
+              <p>
+                Kabuliwala is committed to dedicating <strong>2% of its annual profits</strong> towards
+                verified Pallas cat conservation and habitat protection.
+              </p>
             </div>
-          ))}
+            <div className="promise-seal">
+              <div className="promise-seal-ring">
+                <Mountain size={24} strokeWidth={1.25} />
+                <PawPrint size={16} strokeWidth={1.5} />
+                <span>OUR PROMISE</span>
+                <span>FOR THE PALLAS CAT</span>
+              </div>
+              <p className="promise-signature">Kabuliwala&Co.</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="promise-journey">
+          <h3 className="promise-section-heading centered">THE JOURNEY OF EVERY PURCHASE</h3>
+          <div className="promise-journey-track">
+            {journey.map((step, i) => (
+              <React.Fragment key={step.title}>
+                <div className="promise-journey-step">
+                  <div className="promise-journey-orb">{i + 1}</div>
+                  {step.img && (
+                    <img src={step.img} alt="" className="promise-journey-thumb" />
+                  )}
+                  <strong>{step.title}</strong>
+                  <span>{step.desc}</span>
+                </div>
+                {i < journey.length - 1 && (
+                  <span className="promise-journey-arrow" aria-hidden="true">↓</span>
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+
+        <div className="promise-closing">
+          <div className="promise-closing-card">
+            <img
+              src="/assets/promise_closing.png"
+              alt="Wild Pallas Cat on a rocky ledge — Some journeys end with treasures. The best ones leave hope behind."
+              className="promise-closing-img"
+            />
+          </div>
         </div>
       </div>
     </section>
-  </>
   );
 };

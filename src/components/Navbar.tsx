@@ -1,141 +1,130 @@
 import React, { useState, useEffect } from 'react';
-import { useCart } from '../context/CartContext';
-import { ShoppingBag, Search, Menu, X, User } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   activeSection: string;
   setActiveSection: (section: string) => void;
+  onNavigate?: (id: string) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection }) => {
-  const { cartItems, setIsCartOpen } = useCart();
+export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection, onNavigate }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
-
-  const cartItemsCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 40);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
-    { id: 'hero', label: 'Home' },
-    { id: 'shop', label: 'Shop All' },
-    { id: 'story', label: 'Our Story' },
-    { id: 'promise', label: 'Our Promise' },
-    { id: 'faq-contact', label: 'Contact & FAQ' },
+    { id: 'hero', label: 'HOME' },
+    { id: 'story', label: 'OUR STORY' },
+    { id: 'shop', label: 'TREASURES' },
+    { id: 'promise', label: 'PROMISE' },
+    { id: 'faq-contact', label: 'CONTACT' },
   ];
 
   const handleNavClick = (id: string) => {
-    setActiveSection(id);
     setIsMobileMenuOpen(false);
+    if (onNavigate) {
+      onNavigate(id);
+      return;
+    }
+    setActiveSection(id);
+    if (id === 'hero') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     const element = document.getElementById(id);
     if (element) {
       const offset = 80;
       const bodyRect = document.body.getBoundingClientRect().top;
       const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
+      const offsetPosition = elementRect - bodyRect - offset;
+      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
     }
   };
 
   return (
-    <>
-      <header className={`navbar-header ${isScrolled ? 'scrolled' : ''}`}>
-        <div className="navbar-container container">
-          {/* Mobile Hamburguer */}
-          <button 
-            className="mobile-toggle" 
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+    <header className={`navbar-header ${isScrolled ? 'scrolled' : ''}`}>
+      <div className="navbar-container">
+        <button
+          type="button"
+          className="mobile-toggle"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label="Toggle menu"
+        >
+          {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
 
-          {/* Logo */}
-          <div className="navbar-brand" onClick={() => handleNavClick('hero')}>
+        <button type="button" className="navbar-brand" onClick={() => handleNavClick('hero')}>
+          <div className="brand-badge-box">
+            <span className="brand-crest-icon" aria-hidden="true">
+              <svg width="24" height="20" viewBox="0 0 24 20" fill="currentColor">
+                <path d="M12 0L15 6L21 7L16.5 11.5L18 18L12 14.5L6 18L7.5 11.5L3 7L9 6L12 0Z" />
+              </svg>
+            </span>
             <span className="brand-title">Kabuliwala&Co.</span>
+            <span className="brand-rule" aria-hidden="true"></span>
             <span className="brand-subtitle">PREMIUM DRY FRUITS MIX</span>
           </div>
+        </button>
 
-          {/* Desktop Nav */}
-          <nav className="desktop-nav">
-            {navLinks.map((link) => (
+        <nav className="desktop-nav">
+          {navLinks.map((link) => {
+            const active =
+              (link.label === 'HOME' && activeSection === 'hero') ||
+              (link.label === 'TREASURES' && activeSection === 'shop') ||
+              (link.label === 'OUR STORY' && activeSection === 'story') ||
+              (link.label === 'PROMISE' && activeSection === 'promise') ||
+              (link.label === 'CONTACT' && activeSection === 'faq-contact');
+            return (
               <button
-                key={link.id}
+                key={`${link.id}-${link.label}`}
+                type="button"
                 onClick={() => handleNavClick(link.id)}
-                className={`nav-link ${activeSection === link.id ? 'active' : ''}`}
+                className={`nav-link ${active ? 'active' : ''}`}
               >
-                {link.label}
+                <span className="nav-link-label">{link.label}</span>
+                {active && (
+                  <span className="nav-active-ornament" aria-hidden="true">
+                    <span className="ornament-line"></span>
+                    <span className="ornament-diamond">◆</span>
+                    <span className="ornament-line"></span>
+                  </span>
+                )}
               </button>
-            ))}
-          </nav>
+            );
+          })}
+        </nav>
 
-          {/* Action Icons */}
-          <div className="navbar-actions">
-            <div className={`search-bar-wrapper ${isSearchOpen ? 'open' : ''}`}>
-              <input
-                type="text"
-                placeholder="Search nuts..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="search-input"
-              />
-              <button 
-                className="action-btn search-trigger" 
-                onClick={() => setIsSearchOpen(!isSearchOpen)}
-                aria-label="Search"
-              >
-                <Search size={20} />
-              </button>
-            </div>
+        <div className="navbar-actions">
+          <button
+            type="button"
+            className="action-btn menu-btn desktop-menu-btn"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label="Menu"
+          >
+            <Menu size={22} strokeWidth={1.5} />
+          </button>
+        </div>
+      </div>
 
-            <button className="action-btn profile-btn" aria-label="Profile">
-              <User size={20} />
-            </button>
-
-            <button 
-              className="action-btn cart-btn" 
-              onClick={() => setIsCartOpen(true)}
-              aria-label="Shopping Cart"
+      <div className={`mobile-nav ${isMobileMenuOpen ? 'open' : ''}`}>
+        <div className="mobile-nav-links">
+          {navLinks.map((link) => (
+            <button
+              key={`m-${link.id}-${link.label}`}
+              type="button"
+              onClick={() => handleNavClick(link.id)}
+              className={`mobile-nav-link ${activeSection === link.id ? 'active' : ''}`}
             >
-              <ShoppingBag size={20} />
-              {cartItemsCount > 0 && (
-                <span className="cart-badge animate-bounce">{cartItemsCount}</span>
-              )}
+              {link.label}
             </button>
-          </div>
+          ))}
         </div>
-
-        {/* Mobile Dropdown Nav */}
-        <div className={`mobile-nav ${isMobileMenuOpen ? 'open' : ''}`}>
-          <div className="mobile-nav-links">
-            {navLinks.map((link) => (
-              <button
-                key={link.id}
-                onClick={() => handleNavClick(link.id)}
-                className={`mobile-nav-link ${activeSection === link.id ? 'active' : ''}`}
-              >
-                {link.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* CSS Styles specific to Navbar */}
-      
-    </>
+      </div>
+    </header>
   );
 };

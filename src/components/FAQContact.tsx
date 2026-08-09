@@ -22,20 +22,20 @@ export const FAQContact: React.FC = () => {
       answer: 'All our dry fruits are flush-packed with clean nitrogen gas immediately after roasting and sorting. This process removes all oxygen from inside the package, preventing oxidation, preserving the natural oils, and locking in crisp crunch.'
     },
     {
-      question: 'Do you ship across India? What are the charges?',
-      answer: 'Yes! We ship to all pincodes across India. Shipping is completely free for all orders above ₹999. For orders below ₹999, a flat shipping charge of ₹50 is added. Orders are usually delivered within 3-5 business days.'
+      question: 'Where are your dry fruits sourced from?',
+      answer: 'We source from trusted orchards and partners across Central Asia and India—including Kashmiri walnuts and carefully selected cashews, almonds, and pistachios—chosen for quality, taste, and heritage craftsmanship.'
     },
     {
-      question: 'Can I customize a gift collection for corporate gifting?',
-      answer: 'Absolutely. We offer premium corporate and wedding gift customization, including personalized laser-engraved wooden boxes and greeting cards. Please reach out via corporate@kabuliwala.co or fill out the contact form.'
+      question: 'Can I inquire about corporate or wedding gifting?',
+      answer: 'Absolutely. We offer premium corporate and wedding gift concepts, including personalized wooden boxes and curated collections. Please reach out via partnerships@kabuliwala.co or fill out the contact form.'
     },
     {
       question: 'Are there any added preservatives, colorings, or artificial flavors?',
       answer: 'Never. Our brand is built on raw purity and heritage. We guarantee that all our cashews, almonds, pistachios, and walnuts are 100% natural with zero chemical additives, preservatives, or artificial coloring.'
     },
     {
-      question: 'How can I track my order?',
-      answer: 'Once your order is shipped, a tracking link from our delivery partner will be sent to your registered email and phone number via SMS/WhatsApp, allowing you to monitor the transit in real-time.'
+      question: 'What is your promise to the Pallas Cat?',
+      answer: 'Kabuliwala&Co. is committed to dedicating 2% of annual profits toward verified Pallas cat conservation and habitat protection—because every journey should leave the world better than it found it.'
     }
   ];
 
@@ -82,20 +82,20 @@ export const FAQContact: React.FC = () => {
           <div className="contact-column">
             <div className="contact-info-card">
               <h3>Reach Out To Us</h3>
-              <p>Have questions about bulk orders, custom gifts, or partnerships? Message our merchant team.</p>
+              <p>Have questions about partnerships, gifting concepts, or our collection? Message our merchant team.</p>
               
               <div className="info-details-list">
                 <div className="info-detail-item">
                   <Mail size={18} color="var(--color-gold)" />
-                  <span>support@kabuliwala.co</span>
+                  <span>hello@kabuliwala.co</span>
                 </div>
                 <div className="info-detail-item">
                   <Phone size={18} color="var(--color-gold)" />
-                  <span>+91 98765 43210</span>
+                  <a href="tel:7409807553" className="contact-link">+91 74098 07553</a>
                 </div>
                 <div className="info-detail-item">
                   <MapPin size={18} color="var(--color-gold)" />
-                  <span>101, Heritage Tower, MG Road, Mumbai, India</span>
+                  <span>161 Mahatma Gandhi Road, Kolkata 700007</span>
                 </div>
               </div>
             </div>
