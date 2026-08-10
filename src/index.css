@@ -1441,26 +1441,29 @@ section {
     padding-top: 80px;
   }
 
-  /* Keep the beautiful hero photo on mobile */
+  /* Show the full hero artwork — never crop baked-in copy on small screens */
+  .hero-section {
+    overflow: visible;
+  }
+
   .hero-exact-wrap {
     display: block;
+    width: 100%;
+    overflow: visible;
+    background: #EDE4D4;
   }
 
   .hero-exact-img {
     width: 100%;
-    min-height: 52vh;
-    max-height: 62vh;
-    object-fit: cover;
-    object-position: 68% center;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    object-fit: contain;
+    object-position: center top;
   }
 
   .hero-hotspot-cta {
-    left: 6%;
-    top: auto;
-    bottom: 8%;
-    width: 55%;
-    height: 12%;
-    min-height: 44px;
+    display: none;
   }
 
   .hero-mobile-panel {
@@ -1475,18 +1478,33 @@ section {
     border-bottom: 1px solid rgba(201, 162, 74, 0.25);
   }
 
+  .hero-mobile-brand {
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+  }
+
   .hero-mobile-headline {
-    font-size: 1.65rem;
+    font-size: clamp(1.45rem, 6.2vw, 1.85rem);
     margin-bottom: 8px;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
   }
 
   .hero-mobile-sub {
     margin-bottom: 14px;
-    font-size: 0.95rem;
+    font-size: clamp(0.9rem, 3.6vw, 1rem);
+    max-width: 36rem;
   }
 
   .hero-mobile-actions {
     gap: 8px;
+  }
+
+  .hero-cta-journey,
+  .hero-cta-secondary-mobile {
+    min-height: 48px;
+    white-space: normal;
+    text-align: center;
   }
 
   .features-bar,
@@ -1544,14 +1562,24 @@ section {
 }
 
 @media (max-width: 480px) {
-  .hero-exact-img {
-    min-height: 46vh;
-    max-height: 54vh;
-    object-position: 72% 40%;
+  .hero-mobile-panel {
+    padding: 14px 14px 18px;
   }
 
   .hero-mobile-headline {
-    font-size: 1.7rem;
+    font-size: clamp(1.35rem, 7vw, 1.65rem);
+    line-height: 1.2;
+  }
+
+  .hero-mobile-sub {
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .hero-cta-journey {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    padding: 13px 16px;
   }
 }
 
