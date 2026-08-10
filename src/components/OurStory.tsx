@@ -43,23 +43,16 @@ export const OurStory: React.FC = () => {
 
           <div className="story-mascot-card">
             <div className="mascot-img-wrapper">
-              <div className="emblem-gold-ring"></div>
-              <img 
-                src="/assets/kabuliwala_official_mascot.png" 
-                alt="The Kabuliwala&Co. Pallas Cat mascot" 
+              <img
+                src="/assets/kabuliwala_mascot_portrait.png"
+                alt="The Kabuliwala&Co. Pallas Cat mascot holding a cashew"
                 className="mascot-avatar"
               />
             </div>
             
             <div className="mascot-info">
-              <span className="mascot-tag">LOCKED INTELLECTUAL PROPERTY</span>
               <h3 className="mascot-title">The Pallas Cat</h3>
-              <p className="mascot-subtitle">Official Kabuliwala&Co. mascot — preserved exactly as designed.</p>
 
-              <p className="mascot-ip-note">
-                Facial proportions, fur, expression, clothing, feather, ornaments, and personality must never be redesigned, simplified, recoloured, or replaced.
-              </p>
-              
               <ul className="traits-list">
                 {mascotTraits.map((trait, index) => (
                   <li className="trait-item animate-fade-in-up" style={{ animationDelay: `${index * 150}ms` }} key={index}>
