@@ -53,7 +53,9 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection,
           type="button"
           className="mobile-toggle"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle menu"
+          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="primary-navigation"
         >
           {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -71,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection,
           </div>
         </button>
 
-        <nav className="desktop-nav">
+        <nav className="desktop-nav" aria-label="Primary">
           {navLinks.map((link) => {
             const active =
               (link.label === 'HOME' && activeSection === 'hero') ||
@@ -80,11 +82,15 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection,
               (link.label === 'PROMISE' && activeSection === 'promise') ||
               (link.label === 'CONTACT' && activeSection === 'faq-contact');
             return (
-              <button
+              <a
                 key={`${link.id}-${link.label}`}
-                type="button"
-                onClick={() => handleNavClick(link.id)}
+                href={`#${link.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick(link.id);
+                }}
                 className={`nav-link ${active ? 'active' : ''}`}
+                aria-current={active ? 'page' : undefined}
               >
                 <span className="nav-link-label">{link.label}</span>
                 {active && (
@@ -94,7 +100,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection,
                     <span className="ornament-line"></span>
                   </span>
                 )}
-              </button>
+              </a>
             );
           })}
         </nav>
@@ -111,19 +117,22 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection,
         </div>
       </div>
 
-      <div className={`mobile-nav ${isMobileMenuOpen ? 'open' : ''}`}>
-        <div className="mobile-nav-links">
+      <div className={`mobile-nav ${isMobileMenuOpen ? 'open' : ''}`} id="primary-navigation">
+        <nav className="mobile-nav-links" aria-label="Mobile">
           {navLinks.map((link) => (
-            <button
+            <a
               key={`m-${link.id}-${link.label}`}
-              type="button"
-              onClick={() => handleNavClick(link.id)}
+              href={`#${link.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick(link.id);
+              }}
               className={`mobile-nav-link ${activeSection === link.id ? 'active' : ''}`}
             >
               {link.label}
-            </button>
+            </a>
           ))}
-        </div>
+        </nav>
       </div>
     </header>
   );

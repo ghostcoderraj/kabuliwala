@@ -9,6 +9,7 @@ import { OurStory } from './components/OurStory';
 import { FAQContact } from './components/FAQContact';
 import { Footer } from './components/Footer';
 import { ProductDetailModal } from './components/ProductDetailModal';
+import { Seo } from './components/Seo';
 
 function App() {
   const [activeSection, setActiveSection] = useState('hero');
@@ -32,17 +33,23 @@ function App() {
 
   return (
     <div className="app-layout">
+      <Seo />
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
       <Navbar
         activeSection={activeSection}
         setActiveSection={setActiveSection}
         onNavigate={handleNavClick}
       />
-      <Hero onNavigate={handleNavClick} />
-      <FeaturesBar />
-      <Shop onProductClick={(product) => setSelectedProduct(product)} />
-      <OurStory />
-      <BrandPromise />
-      <FAQContact />
+      <main id="main-content">
+        <Hero onNavigate={handleNavClick} />
+        <FeaturesBar />
+        <Shop onProductClick={(product) => setSelectedProduct(product)} />
+        <OurStory />
+        <BrandPromise />
+        <FAQContact />
+      </main>
       <Footer />
 
       <ProductDetailModal

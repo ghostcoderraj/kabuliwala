@@ -30,8 +30,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
             <div className="modal-img-container">
               <img
                 src={product.baseImage}
-                alt={product.name}
+                alt={`${product.name} — Kabuliwala&Co. official pouch`}
                 className="modal-main-img animate-float"
+                width={415}
+                height={766}
               />
             </div>
 
@@ -53,7 +55,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
 
           <div className="modal-details-panel">
             <span className="modal-cat-tag">{product.category}</span>
-            <h1 className="modal-title">{product.name}</h1>
+            <h2 className="modal-title">{product.name}</h2>
 
             <div className="modal-rating-row">
               <div className="stars-row">

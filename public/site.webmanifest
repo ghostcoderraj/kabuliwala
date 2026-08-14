@@ -1,0 +1,18 @@
+{
+  "name": "Kabuliwala&Co. Premium Dry Fruits Mix",
+  "short_name": "Kabuliwala",
+  "description": "Kolkata premium dry fruits brand inspired by Silk Road merchants. Handpicked cashews, almonds, pistachios and walnuts.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EDE4D4",
+  "theme_color": "#5C1A24",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/assets/kabuliwala_official_mascot_opaque.png",
+      "sizes": "166x166",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

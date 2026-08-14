@@ -16,12 +16,19 @@ const PawIcon = ({ size = 18 }: { size?: number }) => (
 
 export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
   return (
-    <section id="hero" className="hero-section">
+    <section id="hero" className="hero-section" aria-label="Kabuliwala&Co. homepage hero">
+      <h1 className="sr-only">
+        Kabuliwala&amp;Co. — Premium Dry Fruits Mix in Kolkata. Every journey begins with a treasure.
+      </h1>
       <div className="hero-exact-wrap">
         <img
           src="/assets/homepage_hero_no_nav.png"
-          alt="Kabuliwala&Co. Premium Dry Fruits Mix — Every journey begins with a treasure"
+          alt="Kabuliwala&Co. Pallas Cat merchant with cashews, almonds, and dried fruits on the Silk Road"
           className="hero-exact-img"
+          width={1024}
+          height={682}
+          fetchPriority="high"
+          decoding="async"
         />
 
         <button
@@ -35,9 +42,9 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       {/* Mobile: keep the photo, add clear actions underneath */}
       <div className="hero-mobile-panel">
         <p className="hero-mobile-brand">Kabuliwala&Co.</p>
-        <h1 className="hero-mobile-headline">
+        <p className="hero-mobile-headline">
           Every journey begins with a <em>treasure</em>
-        </h1>
+        </p>
         <p className="hero-mobile-sub">
           Inspired by the legendary merchants of the Silk Road—finest dry fruits, handpicked with love.
         </p>

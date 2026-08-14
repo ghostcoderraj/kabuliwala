@@ -125,11 +125,11 @@ export const Shop: React.FC<ShopProps> = ({ onProductClick }) => {
   });
 
   return (
-    <section id="shop" className="shop-section">
+    <section id="shop" className="shop-section" aria-labelledby="treasures-heading">
       <div className="container">
         <div className="section-header text-center">
           <span className="shop-pre-title">THE HARVEST CATALOG</span>
-          <h2 className="section-title">Our Treasures</h2>
+          <h2 id="treasures-heading" className="section-title">Our Treasures</h2>
           <div className="section-underline"></div>
           <p className="section-subtitle">
             A curated collection of premium dry fruits—each pouch a carefully chosen treasure from the Silk Road.
@@ -174,8 +174,12 @@ export const Shop: React.FC<ShopProps> = ({ onProductClick }) => {
                 <div className="product-image-container">
                   <img
                     src={product.baseImage}
-                    alt={product.name}
+                    alt={`${product.name} — Kabuliwala&Co. premium ${product.category.toLowerCase()} packaging`}
                     className="product-card-img"
+                    width={415}
+                    height={766}
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className="product-card-overlay">
                     <button

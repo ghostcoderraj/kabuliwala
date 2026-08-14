@@ -1,10 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send, HelpCircle, ChevronDown, Check } from 'lucide-react';
-
-interface FAQItem {
-  question: string;
-  answer: string;
-}
+import { FAQ_ITEMS } from '../data/site';
 
 export const FAQContact: React.FC = () => {
   const [openFAQIndex, setOpenFAQIndex] = useState<number | null>(0);
@@ -15,29 +11,6 @@ export const FAQContact: React.FC = () => {
   
   const [newsEmail, setNewsEmail] = useState('');
   const [newsSuccess, setNewsSuccess] = useState(false);
-
-  const faqData: FAQItem[] = [
-    {
-      question: 'How do you guarantee the freshness of your dry fruits?',
-      answer: 'All our dry fruits are flush-packed with clean nitrogen gas immediately after roasting and sorting. This process removes all oxygen from inside the package, preventing oxidation, preserving the natural oils, and locking in crisp crunch.'
-    },
-    {
-      question: 'Where are your dry fruits sourced from?',
-      answer: 'We source from trusted orchards and partners across Central Asia and India—including Kashmiri walnuts and carefully selected cashews, almonds, and pistachios—chosen for quality, taste, and heritage craftsmanship.'
-    },
-    {
-      question: 'Can I inquire about corporate or wedding gifting?',
-      answer: 'Absolutely. We offer premium corporate and wedding gift concepts, including personalized wooden boxes and curated collections. Please reach out via partnerships@kabuliwala.co or fill out the contact form.'
-    },
-    {
-      question: 'Are there any added preservatives, colorings, or artificial flavors?',
-      answer: 'Never. Our brand is built on raw purity and heritage. We guarantee that all our cashews, almonds, pistachios, and walnuts are 100% natural with zero chemical additives, preservatives, or artificial coloring.'
-    },
-    {
-      question: 'What is your promise to the Pallas Cat?',
-      answer: 'Kabuliwala&Co. is committed to dedicating 2% of annual profits toward verified Pallas cat conservation and habitat protection—because every journey should leave the world better than it found it.'
-    }
-  ];
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -67,13 +40,13 @@ export const FAQContact: React.FC = () => {
 
   return (
     <>
-      <section id="faq-contact" className="faq-contact-section">
+      <section id="faq-contact" className="faq-contact-section" aria-labelledby="contact-heading">
       <div className="container">
         
         {/* Section Header */}
         <div className="section-header text-center">
           <span className="faq-pre-title">GET IN TOUCH & LEARN MORE</span>
-          <h2 className="section-title">Contact & FAQ</h2>
+          <h2 id="contact-heading" className="section-title">Contact & FAQ</h2>
           <div className="section-underline"></div>
         </div>
 
@@ -87,11 +60,11 @@ export const FAQContact: React.FC = () => {
               <div className="info-details-list">
                 <div className="info-detail-item">
                   <Mail size={18} color="var(--color-gold)" />
-                  <span>hello@kabuliwala.co</span>
+                  <a href="mailto:hello@kabuliwala.co" className="contact-link">hello@kabuliwala.co</a>
                 </div>
                 <div className="info-detail-item">
                   <Phone size={18} color="var(--color-gold)" />
-                  <a href="tel:7409807553" className="contact-link">+91 74098 07553</a>
+                  <a href="tel:+917409807553" className="contact-link">+91 74098 07553</a>
                 </div>
                 <div className="info-detail-item">
                   <MapPin size={18} color="var(--color-gold)" />
@@ -101,7 +74,7 @@ export const FAQContact: React.FC = () => {
             </div>
 
             {/* Contact Form */}
-            <form onSubmit={handleContactSubmit} className="contact-form-box">
+            <form onSubmit={handleContactSubmit} className="contact-form-box" aria-label="Contact Kabuliwala&Co.">
               {contactSuccess ? (
                 <div className="form-success-alert animate-fade-in-up">
                   <Check size={20} />
@@ -110,8 +83,12 @@ export const FAQContact: React.FC = () => {
               ) : (
                 <>
                   <div className="form-group">
+                    <label htmlFor="contact-name" className="sr-only">Your Name</label>
                     <input 
+                      id="contact-name"
                       type="text" 
+                      name="name"
+                      autoComplete="name"
                       required
                       placeholder="Your Name"
                       value={contactForm.name}
@@ -119,8 +96,12 @@ export const FAQContact: React.FC = () => {
                     />
                   </div>
                   <div className="form-group">
+                    <label htmlFor="contact-email" className="sr-only">Your Email</label>
                     <input 
-                      type="email" 
+                      id="contact-email"
+                      type="email"
+                      name="email"
+                      autoComplete="email"
                       required
                       placeholder="Your Email"
                       value={contactForm.email}
@@ -128,7 +109,10 @@ export const FAQContact: React.FC = () => {
                     />
                   </div>
                   <div className="form-group">
+                    <label htmlFor="contact-message" className="sr-only">Your Message</label>
                     <textarea 
+                      id="contact-message"
+                      name="message"
                       required
                       rows={4}
                       placeholder="Your Message"
@@ -151,11 +135,18 @@ export const FAQContact: React.FC = () => {
               <h3>Frequently Asked Questions</h3>
               
               <div className="accordion-list">
-                {faqData.map((faq, i) => {
+                {FAQ_ITEMS.map((faq, i) => {
                   const isOpen = openFAQIndex === i;
+                  const panelId = `faq-panel-${i}`;
                   return (
-                    <div className={`accordion-item ${isOpen ? 'open' : ''}`} key={i}>
-                      <button className="accordion-trigger" onClick={() => toggleFAQ(i)}>
+                    <div className={`accordion-item ${isOpen ? 'open' : ''}`} key={faq.question}>
+                      <button
+                        type="button"
+                        className="accordion-trigger"
+                        onClick={() => toggleFAQ(i)}
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                      >
                         <div className="trigger-title-box">
                           <HelpCircle size={18} className="faq-q-icon" />
                           <span>{faq.question}</span>
@@ -163,7 +154,7 @@ export const FAQContact: React.FC = () => {
                         <ChevronDown size={16} className="faq-chevron" />
                       </button>
                       
-                      <div className="accordion-content">
+                      <div className="accordion-content" id={panelId}>
                         <p>{faq.answer}</p>
                       </div>
                     </div>
@@ -183,9 +174,13 @@ export const FAQContact: React.FC = () => {
                   <span>Welcome! Use code <strong>KABULI10</strong> for 10% off.</span>
                 </div>
               ) : (
-                <form onSubmit={handleNewsSubmit} className="newsletter-form">
+                <form onSubmit={handleNewsSubmit} className="newsletter-form" aria-label="Newsletter signup">
+                  <label htmlFor="newsletter-email" className="sr-only">Email address</label>
                   <input
+                    id="newsletter-email"
                     type="email"
+                    name="email"
+                    autoComplete="email"
                     required
                     placeholder="Enter email address"
                     value={newsEmail}

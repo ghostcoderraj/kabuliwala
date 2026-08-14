@@ -71,13 +71,13 @@ export const Footer: React.FC = () => {
 
           <div className="footer-contact-column">
             <h4>Merchant Office</h4>
-            <p>
-              Kabuliwala&Co.<br />
+            <address>
+              Kabuliwala&amp;Co.<br />
               161 Mahatma Gandhi Road<br />
               Kolkata 700007
-            </p>
+            </address>
             <p className="footer-phone">
-              <a href="tel:7409807553">+91 74098 07553</a>
+              <a href="tel:+917409807553">+91 74098 07553</a>
             </p>
           </div>
         </div>

@@ -66,7 +66,7 @@ export const FeaturesBar: React.FC = () => {
   ];
 
   return (
-    <section id="features-bar" className="features-bar">
+    <section id="features-bar" className="features-bar" aria-label="Why choose Kabuliwala&Co.">
       <div className="features-bar-container">
         {features.map((f, index) => (
           <React.Fragment key={f.title}>

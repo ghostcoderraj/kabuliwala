@@ -25,12 +25,15 @@ export const Promise: React.FC = () => {
   ];
 
   return (
-    <section id="promise" className="promise-page">
+    <section id="promise" className="promise-page" aria-labelledby="promise-heading">
+      <h2 id="promise-heading" className="sr-only">Our Promise to the Pallas Cat</h2>
       <div className="promise-exact-wrap">
         <img
           src="/assets/promise_page_full.png"
           alt="Our Promise to the Pallas Cat — Kabuliwala&Co. conservation commitment"
           className="promise-exact-img"
+          loading="lazy"
+          decoding="async"
         />
       </div>
 
@@ -38,8 +41,10 @@ export const Promise: React.FC = () => {
         <header className="promise-mobile-hero">
           <img
             src="/assets/promise_window_cat.png"
-            alt="Pallas Cat guardian"
+            alt="Pallas Cat looking through a window, Kabuliwala&Co. guardian"
             className="promise-mobile-hero-img"
+            loading="lazy"
+            decoding="async"
           />
           <div className="promise-mobile-hero-overlay">
             <p className="promise-eyebrow">OUR PROMISE TO THE</p>
@@ -58,8 +63,10 @@ export const Promise: React.FC = () => {
         <div className="promise-mobile-sack">
           <img
             src="/assets/promise_hero.png"
-            alt="Kabuliwala dry fruits still life"
+            alt="Kabuliwala&Co. dry fruits still life with nuts and heritage pouch"
             className="promise-mobile-sack-img"
+            loading="lazy"
+            decoding="async"
           />
         </div>
 
@@ -83,6 +90,8 @@ export const Promise: React.FC = () => {
               src="/assets/promise_polaroid.png"
               alt="Wild Pallas Cat in its natural rocky habitat"
               className="promise-polaroid-img"
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -126,7 +135,7 @@ export const Promise: React.FC = () => {
                 <div className="promise-journey-step">
                   <div className="promise-journey-orb">{i + 1}</div>
                   {step.img && (
-                    <img src={step.img} alt="" className="promise-journey-thumb" />
+                    <img src={step.img} alt="" className="promise-journey-thumb" loading="lazy" decoding="async" />
                   )}
                   <strong>{step.title}</strong>
                   <span>{step.desc}</span>
@@ -145,6 +154,8 @@ export const Promise: React.FC = () => {
               src="/assets/promise_closing.png"
               alt="Wild Pallas Cat on a rocky ledge — Some journeys end with treasures. The best ones leave hope behind."
               className="promise-closing-img"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>

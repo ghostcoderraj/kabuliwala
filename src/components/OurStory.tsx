@@ -12,13 +12,13 @@ export const OurStory: React.FC = () => {
 
   return (
     <>
-      <section id="story" className="story-section">
+      <section id="story" className="story-section" aria-labelledby="story-heading">
       <div className="container">
         
         <div className="grid-2 story-grid">
           <div className="story-narrative-card">
             <span className="story-badge">THE LEGEND</span>
-            <h2 className="story-title">Our Story</h2>
+            <h2 id="story-heading" className="story-title">Our Story</h2>
             <div className="story-divider"></div>
             
             <p className="story-para">
@@ -34,8 +34,12 @@ export const OurStory: React.FC = () => {
             <div className="story-pouch-showcase">
               <img
                 src="/assets/kabuliwala_official_pouch.png"
-                alt="Official Kabuliwala&Co. Premium Dry Fruits Mix packaging"
+                alt="Official Kabuliwala&Co. Premium Dry Fruits Mix pouch"
                 className="story-pouch-img"
+                width={415}
+                height={766}
+                loading="lazy"
+                decoding="async"
               />
               <p className="story-pouch-caption">Official packaging — Premium Dry Fruits Mix</p>
             </div>
@@ -45,8 +49,12 @@ export const OurStory: React.FC = () => {
             <div className="mascot-img-wrapper">
               <img
                 src="/assets/kabuliwala_mascot_portrait.png"
-                alt="The Kabuliwala&Co. Pallas Cat mascot holding a cashew"
+                alt="Kabuliwala&Co. Pallas Cat mascot in Silk Road merchant attire, holding a cashew"
                 className="mascot-avatar"
+                width={676}
+                height={988}
+                loading="lazy"
+                decoding="async"
               />
             </div>
             
